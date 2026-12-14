@@ -5,6 +5,7 @@
 import pandas as pd
 from pandas import DataFrame
 import json
+import re
 from pyinflect import getAllInflections, getInflection
 from fst_runtime.fst import Fst
 from ojibwe_translation.oj_constants import *
@@ -707,4 +708,54 @@ def replace_possessive_obj(sentence:str, object_tag:str, slot=OBJECT_POSSESSIVE_
         new_word = OBJ_POSSESSIVE.get(object_tag, f"{TRANSLATION_ONE_POSSESSIVE}")
         result = result.replace(word, f"{new_word}")
     
+    return result
+
+
+# A pronoun that already says "(animate ...)", e.g. "him/her or it (animate, proximate)"
+_ANIMATE_PRONOUN = r"(\(%s(?:, (?:%s|%s))?\))" % (ANIMATE_TAG, PROXIMATE_TAG, OBVIATIVE_TAG)
+# first and second person pronouns, which are animate by definition
+_LOCAL_PRONOUN = r"\b(me|you|us|I|we)\b((?: \((?:all|inclusive|exclusive)\))?)"
+
+
+def tidy_animate_notes(sentence: str) -> str:
+    """
+    Remove "(animate)" notes that the template text repeats after a pronoun.
+
+    Templates built from OPD definitions often keep the definition's note after
+    a slot ("dye {{object}} (animate)", "warm {{object}} (animate; mineral)").
+    Once the slot is filled, the note is either repeated or wrong:
+
+        him/her or it (animate) (animate)          -> him/her or it (animate)
+        him/her or it (animate) (animate; mineral) -> him/her or it (animate) (mineral)
+        him/her or it (animate) or it (animate)    -> him/her or it (animate)
+        me (animate), me or it (animate)           -> me
+        them (proximate) or it (animate)           -> them (proximate)
+        them (proximate) (animate)                 -> them (animate, proximate)
+
+    A note after "them"/"they" otherwise stays (in one bracket): there it is
+    the only place the sentence says the referents are animate.
+
+    Parameters
+    ----------
+    sentence : str
+        A translated sentence.
+
+    Returns
+    -------
+    str
+        The sentence with redundant or wrong animate notes removed.
+    """
+    animate = re.escape(ANIMATE_TAG)
+    result = sentence
+    # after a pronoun that already says animate
+    result = re.sub(_ANIMATE_PRONOUN + r" \(%s\)" % animate, r"\1", result)
+    result = re.sub(_ANIMATE_PRONOUN + r" \(%s; ([^)]*)\)" % animate, r"\1 (\2)", result)
+    result = re.sub(_ANIMATE_PRONOUN + r" or it \(%s\)" % animate, r"\1", result)
+    # after first and second person
+    result = re.sub(_LOCAL_PRONOUN + r"(?: or it)? \(%s\)" % animate, r"\1\2", result)
+    # "or it (animate)" only belongs to the third person singular
+    result = re.sub(r"\b(them|they)\b((?: \([^)]*\))?) or it \(%s\)" % animate, r"\1\2", result)
+    # plurals keep the note, in one bracket with proximate/obviative
+    result = re.sub(r"\b(them|they) \((%s|%s)\) \(%s\)" % (PROXIMATE_TAG, OBVIATIVE_TAG, animate),
+                    r"\1 (%s, \2)" % ANIMATE_TAG, result)
     return result

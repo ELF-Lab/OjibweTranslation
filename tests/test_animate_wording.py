@@ -30,3 +30,34 @@ def test_possessive_and_reflexive():
     assert replace_possessive_reflexive_words("he looks at oneself", "3sgproxsubj") == \
         "he looks at him/herself or itself (animate, proximate)"
     assert replace_possessive_reflexive_words("I look at oneself", "1sgsubj") == "I look at myself"
+
+
+def test_tidy_repeated_notes():
+    from ojibwe_translation.oj_translation_core import tidy_animate_notes as tidy
+    assert tidy("I dye him/her or it (animate, proximate) (animate)") == "I dye him/her or it (animate, proximate)"
+    assert tidy("I warm him/her or it (animate) (animate; mineral)") == "I warm him/her or it (animate) (mineral)"
+    assert tidy("he/she or it (animate) (animate) is carved") == "he/she or it (animate) is carved"
+    assert tidy("I hold him/her or it (animate) or it (animate) out") == "I hold him/her or it (animate) out"
+
+
+def test_tidy_first_and_second_person():
+    from ojibwe_translation.oj_translation_core import tidy_animate_notes as tidy
+    assert tidy("he/she or it (animate, proximate) dyes me (animate)") == "he/she or it (animate, proximate) dyes me"
+    assert tidy("he/she or it (animate, proximate) holds me or it (animate) out") == \
+        "he/she or it (animate, proximate) holds me out"
+    assert tidy("I dye you (all) (animate)") == "I dye you (all)"
+    assert tidy("they dye us (inclusive) or it (animate)") == "they dye us (inclusive)"
+
+
+def test_tidy_plural_keeps_animate():
+    from ojibwe_translation.oj_translation_core import tidy_animate_notes as tidy
+    assert tidy("I dye them (proximate) (animate)") == "I dye them (animate, proximate)"
+    assert tidy("I dye them (animate)") == "I dye them (animate)"
+    assert tidy("I hold them (proximate) or it (animate) out") == "I hold them (proximate) out"
+
+
+def test_tidy_leaves_other_text_alone():
+    from ojibwe_translation.oj_translation_core import tidy_animate_notes as tidy
+    for s in ("it (inanimate) is pinned down", "he/she or it (animate, proximate) has a sweaty hand",
+              "I attach it (animate) using something", "they (inanimate) are five"):
+        assert tidy(s) == s

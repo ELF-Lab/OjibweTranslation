@@ -58,10 +58,11 @@ def load_dictionary_templates(dictionary_template_file_path: str) -> pd.DataFram
         logger.debug(f"Record counts = {len(dataframe)}")
         return dataframe
     except FileNotFoundError as e:
-        raise ValueError("The dictionary template file was not found at the provided path: %s", 
-                         dictionary_template_file_path) from e
+        raise ValueError(f"The dictionary template file was not found at the provided path: "
+                         f"{dictionary_template_file_path}") from e
     except pd.errors.ParserError as e:
-        raise ValueError("Dictionary template file provided is not a valid CSV file.") from e
+        raise ValueError(f"Dictionary template file is not a valid CSV file: "
+                         f"{dictionary_template_file_path} ({e})") from e
     except Exception as e:
         raise IOError(f"Error loading from file. {e}")
 

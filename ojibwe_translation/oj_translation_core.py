@@ -4,6 +4,7 @@
 
 import pandas as pd
 from pandas import DataFrame
+import ast
 import json
 import re
 from pyinflect import getAllInflections, getInflection
@@ -648,9 +649,10 @@ def verb_oj2en(ojibwe_verb: str, dictionary_template_dataframe: DataFrame) -> di
         json_object = item[DATA_LLM_TEMPLATES]
         if json_object.strip() != "":
             try:
-                result = eval(json_object)
-            except:
-                logger.debug("Error parsing data =", json_object)
+                # literal_eval reads Python literals only; it never runs code from the CSV
+                result = ast.literal_eval(json_object)
+            except (ValueError, SyntaxError, TypeError, MemoryError, RecursionError) as e:
+                logger.warning(f"Could not parse the templates for '{ojibwe_verb}': {e}")
                 return None
     return result
 

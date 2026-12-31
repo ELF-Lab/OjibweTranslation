@@ -54,44 +54,40 @@ def load_foma(environment: dict, file_name : str) -> dict:
         logger.debug("Error loading the FST parser.")
         raise e
 
-def load_templates(environment: dict, filenames:dict=TEMPLATES_FILENAMES) -> dict:
+def load_templates(environment: dict, filenames:dict=TEMPLATES_FILENAMES, strict: bool = False) -> dict:
 
     """
     Load dictionary templates.
+
+    Each file is loaded on its own, so one file that cannot be read does not
+    stop the others from loading. A file that fails is logged as a warning,
+    naming the file and the reason, and its entry in the environment is left
+    unset (verbs of that type then report "Lemma not found").
 
     Parameters
     ----------
     environment : dict
         Environment JSON object
-    filenames : list of str, optional
-        Full path to the dictionary files (dict format), by default TEMPLATES_FILENAMES.
+    filenames : dict, optional
+        Paths of the dictionary files relative to the data folder, by default TEMPLATES_FILENAMES.
+    strict : bool, optional
+        If True, raise the first loading error instead of logging it, by default False.
 
     Returns
     -------
     dict
         Updated environment object with "vta_dict_df", "vti_dict_df", "vai_dict_df", "vii_dict_df" attributes.
     """
-    try:
-        path = environment[ENV_DATA_PATH]
-        logger.debug(f"Loading generic dictionary ...")
-        environment[ENV_ALL_DICTIONARY_DF] = load_dictionary_templates(path + filenames[ENV_ALL_DICTIONARY_DF])
-
-        logger.debug(f"Loading {FST_VTA} templates...")
-        environment[ENV_VTA_DICTIONARY_DF] = load_dictionary_templates(path + filenames[ENV_VTA_DICTIONARY_DF])
-
-        logger.debug(f"Loading {FST_VTI} templates...")
-        environment[ENV_VTI_DICTIONARY_DF] = load_dictionary_templates(path + filenames[ENV_VTI_DICTIONARY_DF])
-        
-        logger.debug(f"Loading {FST_VAI} templates...")
-        environment[ENV_VAI_DICTIONARY_DF] = load_dictionary_templates(path + filenames[ENV_VAI_DICTIONARY_DF])
-        
-        logger.debug(f"Loading {FST_VII} templates...")
-        environment[ENV_VII_DICTIONARY_DF] = load_dictionary_templates(path + filenames[ENV_VII_DICTIONARY_DF])
-        
-        return environment
-    except Exception as e:
-        logger.debug("Error loading dictionary templates. Error =", e)
-        return environment
+    path = environment[ENV_DATA_PATH]
+    for key, filename in filenames.items():
+        logger.debug(f"Loading {key} from {filename} ...")
+        try:
+            environment[key] = load_dictionary_templates(path + filename)
+        except Exception as e:
+            if strict:
+                raise
+            logger.warning(f"Could not load {key} from {path + filename}: {e}")
+    return environment
 
 
 def fst_verb_analyzer(fst_analysis_string: str) -> dict:

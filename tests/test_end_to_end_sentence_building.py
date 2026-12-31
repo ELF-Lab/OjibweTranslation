@@ -99,7 +99,7 @@ def test_vta_verbs():
     assert OUTPUT_DEFINITION in result[0].keys()
     assert result[0][OUTPUT_INPUT] == input.lower()
     assert result[0][OUTPUT_FST_OUTPUT].lower().startswith("aadawa'am+vta") 
-    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"he/she ({PROXIMATE_TAG}) goes with him/her/it ({OBVIATIVE_TAG}) in a boat")
+    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"he/she or it (animate, {PROXIMATE_TAG}) goes with him/her or it (animate, {OBVIATIVE_TAG}) in a boat")
 
 
     input = "aadawa'amaasig" # with conjunction + negation 
@@ -109,7 +109,7 @@ def test_vta_verbs():
     assert len(result) > 0
     assert result[0][OUTPUT_INPUT] == input.lower()
     assert result[0][OUTPUT_FST_OUTPUT].lower().startswith("aadawa'am+vta+cnj") 
-    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"if/when he/she ({PROXIMATE_TAG}) does not go with him/her/it ({OBVIATIVE_TAG}) in a boat")
+    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"if/when he/she or it (animate, {PROXIMATE_TAG}) does not go with him/her or it (animate, {OBVIATIVE_TAG}) in a boat")
 
     input = "gii-aadawa'amaasig" # with conjunction + negation + past tense
     logger.debug(f"VTA Input = {input}")
@@ -118,7 +118,7 @@ def test_vta_verbs():
     assert len(result) > 0
     assert result[0][OUTPUT_INPUT] == input.lower()
     assert result[0][OUTPUT_FST_OUTPUT].lower().startswith("pvtense/gii+aadawa'am+vta+cnj") 
-    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"if/when he/she ({PROXIMATE_TAG}) did not go with him/her/it ({OBVIATIVE_TAG}) in a boat")
+    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"if/when he/she or it (animate, {PROXIMATE_TAG}) did not go with him/her or it (animate, {OBVIATIVE_TAG}) in a boat")
 
 
     input = "aadawa'am" # imperative
@@ -128,7 +128,7 @@ def test_vta_verbs():
     assert len(result) > 0
     assert result[0][OUTPUT_INPUT] == input.lower()
     assert result[0][OUTPUT_FST_OUTPUT].lower().startswith("aadawa'am+vta+imp") 
-    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"(please) go with him/her/it ({PROXIMATE_TAG}) in a boat")
+    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"(please) go with him/her or it (animate, {PROXIMATE_TAG}) in a boat")
 
 def test_vti_verbs():
     """
@@ -162,7 +162,7 @@ def test_vti_verbs():
     assert len(result) > 0
     assert result[0][OUTPUT_INPUT] == input.lower()
     assert result[0][OUTPUT_FST_OUTPUT].lower().startswith("pvtense/gii+agwaa'an+vti+cnj") 
-    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"if/when he/she ({PROXIMATE_TAG}) did not take it off the water")
+    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"if/when he/she or it (animate, {PROXIMATE_TAG}) did not take it off the water")
 
     input = "ninga-agwaa'anziin" # with future tense + negation
     logger.debug(f"VTI Input = {input}")
@@ -197,7 +197,7 @@ def test_vai_verbs():
     assert len(result) > 0
     assert result[0][OUTPUT_INPUT] == input.lower()
     assert result[0][OUTPUT_FST_OUTPUT].lower().startswith("abweninjii+vai") 
-    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"he/she ({PROXIMATE_TAG}) has a sweaty hand")
+    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"he/she or it (animate, {PROXIMATE_TAG}) has a sweaty hand")
 
     input = "abweninjiisiin" # with negation
     logger.debug(f"VAI Input = {input}")
@@ -206,7 +206,7 @@ def test_vai_verbs():
     assert len(result) > 0
     assert result[0][OUTPUT_INPUT] == input.lower()
     assert result[0][OUTPUT_FST_OUTPUT].lower().startswith("abweninjii+vai") 
-    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"he/she ({PROXIMATE_TAG}) does not have a sweaty hand")
+    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"he/she or it (animate, {PROXIMATE_TAG}) does not have a sweaty hand")
 
     input = "gii-abweninjiisiin" # with negation + past tense
     logger.debug(f"VAI Input = {input}")
@@ -215,7 +215,7 @@ def test_vai_verbs():
     assert len(result) > 0
     assert result[0][OUTPUT_INPUT] == input.lower()
     assert result[0][OUTPUT_FST_OUTPUT].lower().startswith("pvtense/gii+abweninjii+vai") 
-    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"he/she ({PROXIMATE_TAG}) did not have a sweaty hand")
+    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"he/she or it (animate, {PROXIMATE_TAG}) did not have a sweaty hand")
 
     input = "wii-abweninjiisiin" # with future/wish tense + negation
     logger.debug(f"VAI Input = {input}")
@@ -224,7 +224,7 @@ def test_vai_verbs():
     assert len(result) > 0
     assert result[0][OUTPUT_INPUT] == input.lower()
     assert result[0][OUTPUT_FST_OUTPUT].lower().startswith("pvtense/wii+abweninjii+vai") 
-    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"he/she ({PROXIMATE_TAG}) does not want to have a sweaty hand")
+    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"he/she or it (animate, {PROXIMATE_TAG}) does not want to have a sweaty hand")
 
     input = "abweninjiid" # conjunction mode 
     logger.debug(f"VAI Input = {input}")
@@ -233,7 +233,7 @@ def test_vai_verbs():
     assert len(result) > 0
     assert result[0][OUTPUT_INPUT] == input.lower()
     assert result[0][OUTPUT_FST_OUTPUT].lower().startswith("abweninjii+vai+cnj") 
-    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"if/when he/she ({PROXIMATE_TAG}) has a sweaty hand")
+    assert result[0][OUTPUT_TRANSLATION].lower().startswith(f"if/when he/she or it (animate, {PROXIMATE_TAG}) has a sweaty hand")
     
     input = "ninibaa" 
     logger.debug(f"VAI Input = {input}")

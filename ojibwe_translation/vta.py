@@ -483,7 +483,7 @@ def vta_oj2en_builder(inflected_ojibwe_word:str, core_environment:dict, verb_ana
                                         OUTPUT_DEFINITION: definition,
                                         OUTPUT_FST_OUTPUT: fst_output_item,
                                         OUTPUT_SENT_STRUCTURE: sentence_structure,
-                                        OUTPUT_TRANSLATION: translation
+                                        OUTPUT_TRANSLATION: tidy_animate_notes(translation)
                                        }
                     output.append(translation_item)
             elif type(sentences) == list and len(sentences) == 0: 

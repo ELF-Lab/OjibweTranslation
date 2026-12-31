@@ -8,9 +8,9 @@ def test_subject_pronouns():
     """
     logger.debug("Test converting FST subject tags to English pronouns...")    
     assert oj_to_en.convert_fst_subject_tag_to_en_pronoun("1SgSubj") == "I"
-    assert oj_to_en.convert_fst_subject_tag_to_en_pronoun("3SgSubj") == "he/she"
+    assert oj_to_en.convert_fst_subject_tag_to_en_pronoun("3SgSubj") == "he/she or it (animate)"
     assert oj_to_en.convert_fst_subject_tag_to_en_pronoun("3sgXSubj") == "(someone)"
-    assert oj_to_en.convert_fst_subject_tag_to_en_pronoun("3SgProxSubj") == f"he/she ({PROXIMATE_TAG})"
+    assert oj_to_en.convert_fst_subject_tag_to_en_pronoun("3SgProxSubj") == f"he/she or it (animate, {PROXIMATE_TAG})"
     assert oj_to_en.convert_fst_subject_tag_to_en_pronoun("0SgSubj") == f"it ({INANIMATE_TAG})"
     assert oj_to_en.convert_fst_subject_tag_to_en_pronoun("0PlSubj") == f"they ({INANIMATE_TAG})"
 
@@ -23,7 +23,7 @@ def test_object_pronouns():
     assert oj_to_en.convert_fst_object_tag_to_en_pronoun("1PlObj") == "us"
     assert oj_to_en.convert_fst_object_tag_to_en_pronoun("2SgObj") == "you"
     assert oj_to_en.convert_fst_object_tag_to_en_pronoun("2PlObj") == "you (all)"
-    assert oj_to_en.convert_fst_object_tag_to_en_pronoun("3SgObj") == "him/her/it"
+    assert oj_to_en.convert_fst_object_tag_to_en_pronoun("3SgObj") == "him/her or it (animate)"
     assert oj_to_en.convert_fst_object_tag_to_en_pronoun("3PlObj") == "them"
 
     assert oj_to_en.convert_fst_object_tag_to_en_pronoun("0SgObj") == "it"

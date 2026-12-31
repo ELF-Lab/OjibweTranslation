@@ -93,7 +93,7 @@ def test_simple_sentences():
     result = oj_to_en.build_en_sentence(sentence_structure, environment=core_environment)
 
     assert len(result[0]) > 0
-    assert result[0].lower().startswith("he/she picked him/her/it up")
+    assert result[0].lower().startswith("he/she or it (animate) picked him/her or it (animate) up")
     logger.debug(result)
 
     # VTI
@@ -134,12 +134,12 @@ def test_complex_sentences():
     result = oj_to_en.build_en_sentence(sentence_structure, environment=core_environment)
 
     assert len(result[0]) > 0
-    assert result[0].lower().startswith("he/she did not pick him/her/it")
+    assert result[0].lower().startswith("he/she or it (animate) did not pick him/her or it (animate)")
 
     # test with future wii (desire) mode
     sentence_structure = oj_to_en.fst_verb_analyzer("PVTense/wii+niimaakwa'+VTA+Ind+Pos+Neu+3SgSubj+3SgObj")
     result = oj_to_en.build_en_sentence(sentence_structure, environment=core_environment)
-    assert result[0].lower().startswith("he/she wants to pick him/her/it up")
+    assert result[0].lower().startswith("he/she or it (animate) wants to pick him/her or it (animate) up")
 
     # test with future wii (wish) + negative + neutral ( -> do not want to something )
     sentence_structure = oj_to_en.fst_verb_analyzer("PVTense/wii+onibiimi+VAI+Ind+Neg+Neu+1SgSubj")
@@ -160,7 +160,7 @@ def test_complex_sentences():
     # test with future wii (wish) + negative + neutral ( -> do not want to something )
     sentence_structure = oj_to_en.fst_verb_analyzer("PVTense/wii+niimaakwa'+VTA+Ind+Neg+Neu+3SgSubj+3SgObj")
     result = oj_to_en.build_en_sentence(sentence_structure, environment=core_environment)
-    assert result[0].lower().startswith("he/she does not want to pick him/her/it up")
+    assert result[0].lower().startswith("he/she or it (animate) does not want to pick him/her or it (animate) up")
 
     # test with past tense (gii) + Conj
     sentence_structure = oj_to_en.fst_verb_analyzer("PVTense/gii+onibiimi+VAI+Cnj+Pos+Neu+3PlSubj")
@@ -175,7 +175,7 @@ def test_complex_sentences():
     # test with future da / ga (will) + negation
     sentence_structure = oj_to_en.fst_verb_analyzer("PVTense/da+onibiimi+VAI+Ind+Neg+Neu+3SgSubj")
     result = oj_to_en.build_en_sentence(sentence_structure, environment=core_environment)
-    assert result[0].lower().startswith("he/she will not have water")
+    assert result[0].lower().startswith("he/she or it (animate) will not have water")
 
 
 def test_simple_end_to_end_translation():
@@ -195,7 +195,7 @@ def test_simple_end_to_end_translation():
     assert OUTPUT_DEFINITION in result[0].keys()
     assert result[1][OUTPUT_INPUT] == input.lower()
     assert result[1][OUTPUT_FST_OUTPUT].lower().startswith("niimaakwa'+vta") 
-    assert result[1][OUTPUT_TRANSLATION].lower().startswith(f"i pick him/her/it ({PROXIMATE_TAG}) up")
+    assert result[1][OUTPUT_TRANSLATION].lower().startswith(f"i pick him/her or it (animate, {PROXIMATE_TAG}) up")
     
     # VTI verb
     input = "wiikwaabiiginang" # 
@@ -205,7 +205,7 @@ def test_simple_end_to_end_translation():
     assert len(result) > 0
     assert result[1][OUTPUT_INPUT] == input.lower()
     assert result[1][OUTPUT_FST_OUTPUT].lower().startswith("wiikwaabiiginan+vti+cnj") 
-    assert result[1][OUTPUT_TRANSLATION].lower().startswith(f"if/when he/she ({PROXIMATE_TAG}) pulls it")
+    assert result[1][OUTPUT_TRANSLATION].lower().startswith(f"if/when he/she or it (animate, {PROXIMATE_TAG}) pulls it")
 
     # VAI verb
     input = "nimaakishin"

@@ -107,7 +107,7 @@ core_env = oj_to_en.load_foma(environment=core_env,
 core_env = oj_to_en.load_templates(environment=core_env)
 
 # Translation
-input = "wiikwaabiiginang" # VTI, if/when he/she pulls it with a rope
+input = "wiikwaabiiginang" # VTI, if/when he/she or it (animate) pulls it with a rope
 
 print(f"Input = {input}")
 result = oj_to_en.oj2en_builder(input, environment=core_env)
@@ -120,22 +120,24 @@ The output will be like:
   'definition': 'pull h/ with a rope', 
   'fst_output': 'wiikwaabiigin+VTA+Cnj+Pos+Neu+InclSubj+3SgProxObj', 
   'sentence_structure': {'verb': 'wiikwaabiigin', 'verb_type': 'vta', 'order': 'cnj', 'polarity': 'pos', 'mode': 'neu', 'subject': 'inclsubj', 'object': '3sgproxobj'}, 
-  'translation': 'If/when we (inclusive) pull him/her/it with a rope'}, 
+  'translation': 'If/when we (inclusive) pull him/her or it (animate, proximate) with a rope'}, 
  
  {'input': 'wiikwaabiiginang', 
   'definition': 'pull it with a rope', 
   'fst_output': 'wiikwaabiiginan+VTI+Cnj+Pos+Neu+3SgProxSubj+0SgObj', 
   'sentence_structure': {'verb': 'wiikwaabiiginan', 'verb_type': 'vti', 'order': 'cnj', 'polarity': 'pos', 'mode': 'neu', 'subject': '3sgproxsubj', 'object': '0sgobj'}, 
-  'translation': 'If/when he/she pulls it with a rope'}, 
+  'translation': 'If/when he/she or it (animate, proximate) pulls it with a rope'}, 
 
  {'input': 'wiikwaabiiginang', 
   'definition': 'pull it with a rope', 
   'fst_output': 'wiikwaabiiginan+VTI+Cnj+Pos+Neu+3SgProxSubj+0PlObj', 
   'sentence_structure': {'verb': 'wiikwaabiiginan', 'verb_type': 'vti', 'order': 'cnj', 'polarity': 'pos', 'mode': 'neu', 'subject': '3sgproxsubj', 'object': '0plobj'}, 
-  'translation': 'If/when he/she pulls them with a rope'}
+  'translation': 'If/when he/she or it (animate, proximate) pulls them with a rope'}
 ]
-If/when we (inclusive) pull him/her/it with a rope
+If/when we (inclusive) pull him/her or it (animate, proximate) with a rope
 ```
+
+**Change in wording (December 2026).** Third-person singular animates used to be translated as "he/she", "him/her/it", "his/her" and "him/her/it-self". They now read "he/she or it (animate)", "him/her or it (animate)", "his/her or its (animate)" and "him/herself or itself (animate)", following the Ojibwe People's Dictionary. Our AmericasNLP 2025 paper and its evaluation used the original wording; see `evaluation/README.md` for how the evaluation accounts for this.
 
 
 ### License

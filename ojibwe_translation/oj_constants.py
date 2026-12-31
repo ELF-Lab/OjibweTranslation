@@ -248,6 +248,12 @@ EN_OBJECTS = {
     "nullobj": ""  # null object for VAI/VII
 }
 
+# OPD abbreviations kept in template text, and how translations spell them out
+OPD_ABBREVIATIONS = {
+    "i.s.": "mineral",          # inorganic solid
+    "o.s.": "organic solid",
+}
+
 SUBJECT_SLOT = "{{subject}}"
 OBJECT_SLOT = "{{object}}"
 OBJECT_POSSESSIVE_SLOT = "{{object-possessive}}"

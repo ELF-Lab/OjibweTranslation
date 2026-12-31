@@ -654,6 +654,33 @@ def verb_oj2en(ojibwe_verb: str, dictionary_template_dataframe: DataFrame) -> di
             except (ValueError, SyntaxError, TypeError, MemoryError, RecursionError) as e:
                 logger.warning(f"Could not parse the templates for '{ojibwe_verb}': {e}")
                 return None
+            if isinstance(result, dict) and isinstance(result.get(DATA_TEMPLATES), list):
+                result[DATA_TEMPLATES] = [expand_opd_abbreviations(t) if isinstance(t, str) else t
+                                          for t in result[DATA_TEMPLATES]]
+    return result
+
+
+def expand_opd_abbreviations(template: str) -> str:
+    """
+    Spell out OPD abbreviations that templates kept from the definitions.
+
+    Only abbreviations inside brackets are changed, e.g. "be split (i.s.)" ->
+    "be split (mineral)", "(animate; i.s.)" -> "(animate; mineral)".
+
+    Parameters
+    ----------
+    template : str
+        A sentence template, e.g. "{{subject}} be split (i.s.)".
+
+    Returns
+    -------
+    str
+        The template with abbreviations spelled out (see OPD_ABBREVIATIONS).
+    """
+    result = template
+    for abbreviation, full in OPD_ABBREVIATIONS.items():
+        result = re.sub(r"(?<=[(;,] )%s(?=[);,])|(?<=\()%s(?=[);,])" % (re.escape(abbreviation), re.escape(abbreviation)),
+                        full, result)
     return result
 
 def replace_possessive_reflexive_words(sentence: str, subject_tag:str) -> str:

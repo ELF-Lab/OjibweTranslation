@@ -14,9 +14,9 @@ fst-runtime = "^0.1.0"
 numpy = "1.26.4"
 
 [tool.poetry.group.dev.dependencies]
-pylint = "^3.3.1"
+pylint = "^4.0.9"
 pyright = "^1.1.381"
-pytest = "^8.3.3"
+pytest = "^9.0.3"
 ipykernel = "^6.29.5"
 
 [build-system]
